@@ -1,34 +1,33 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#806b83">
-<title>YarnCalc | Smart Yarn Calculator</title>
+<title>YarnCalc - Professional Edition</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:#f7f7f5;color:#333;font-family:Arial,sans-serif}
-.container{max-width:560px;margin:20px auto;padding:24px;background:white;border-radius:18px;box-shadow:0 4px 20px #0000000d}
+.container{max-width:580px;margin:20px auto;padding:24px;background:white;border-radius:18px;box-shadow:0 4px 20px #0000000d}
 .header{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:30px;color:#806b83;margin:0}
 .subtitle{color:#777;font-size:14px;margin-top:8px}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.lang-btn,.secondary-btn{background:#eee7ef;color:#715b76;border:0;padding:11px 15px;border-radius:9px}
-.section-title{color:#806b83;font-size:17px;margin-top:25px;padding-bottom:8px;border-bottom:1px solid #eee}
-.field{margin:16px 0}
+.lang-btn,.secondary{background:#eee7ef;color:#715b76;border:0;padding:11px 15px;border-radius:9px}
+.section{color:#806b83;font-size:17px;margin-top:25px;padding-bottom:8px;border-bottom:1px solid #eee}
+.field{margin:15px 0}
 label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}
 input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:white}
 input:focus,select:focus{outline:none;border-color:#806b83}
-.main-btn{width:100%;padding:15px;margin-top:20px;background:#806b83;color:white;border:0;border-radius:10px;font-weight:bold}
-.secondary-btn{width:100%;margin-top:10px}
+.main{width:100%;padding:15px;margin-top:20px;background:#806b83;color:white;border:0;border-radius:10px;font-weight:bold}
+.secondary{width:100%;margin-top:10px}
 .result{display:none;background:#f7f2f7;padding:18px;border-radius:12px;margin-top:22px}
 .result h2{color:#715b76;font-size:20px}
 .result-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e8dfe9}
 .result-row strong{text-align:end}
-.highlight{font-size:22px;color:#715b76}
+.highlight{font-size:19px;color:#715b76}
+.total{font-size:23px!important;font-weight:bold}
 .note{font-size:12px;color:#777;line-height:1.8;margin-top:16px}
 .message{font-size:13px;color:#715b76;margin-top:12px}
 [dir=rtl]{text-align:right}
@@ -37,99 +36,273 @@ input:focus,select:focus{outline:none;border-color:#806b83}
 </head>
 <body>
 <div class="container" id="app">
+
 <div class="header">
-<div><h1>YarnCalc</h1><div class="subtitle" id="subtitle">Smart Yarn Calculator</div></div>
+<div>
+<h1>YarnCalc</h1>
+<div class="subtitle" id="subtitle">Smart Yarn & Pricing Calculator</div>
+</div>
 <button class="lang-btn" onclick="toggleLanguage()" id="langButton">فارسی</button>
 </div>
 
-<h3 class="section-title" id="swatchTitle">1. Swatch Measurements</h3>
-<div class="field"><label id="swLabel">Swatch width (cm)</label><input type="number" id="sw" min="0.01" step="any" placeholder="10"></div>
-<div class="field"><label id="shLabel">Swatch height (cm)</label><input type="number" id="sh" min="0.01" step="any" placeholder="10"></div>
-<div class="field"><label id="weightLabel">Swatch weight (grams)</label><input type="number" id="weight" min="0.01" step="any" placeholder="5"></div>
+<h3 class="section" id="swatchTitle">1. Swatch Measurements</h3>
 
-<h3 class="section-title" id="projectTitle">2. Project Measurements</h3>
-<div class="field"><label id="pwLabel">Project width (cm)</label><input type="number" id="pw" min="0.01" step="any" placeholder="100"></div>
-<div class="field"><label id="phLabel">Project height (cm)</label><input type="number" id="ph" min="0.01" step="any" placeholder="100"></div>
+<div class="field"><label id="swLabel">Swatch width (cm)</label><input type="number" id="sw" min="0.01" step="any"></div>
+<div class="field"><label id="shLabel">Swatch height (cm)</label><input type="number" id="sh" min="0.01" step="any"></div>
+<div class="field"><label id="weightLabel">Swatch weight (grams)</label><input type="number" id="weight" min="0.01" step="any"></div>
 
-<h3 class="section-title" id="yarnTitle">3. Yarn & Cost</h3>
-<div class="field"><label id="skeinLabel">Skein weight (grams)</label><input type="number" id="skein" min="0.01" step="any" placeholder="50"></div>
-<div class="field"><label id="priceLabel">Price per skein</label><input type="number" id="price" min="0" step="any" placeholder="5"></div>
-<div class="field"><label id="currencyLabel">Currency</label>
+<h3 class="section" id="projectTitle">2. Project Measurements</h3>
+
+<div class="field"><label id="pwLabel">Project width (cm)</label><input type="number" id="pw" min="0.01" step="any"></div>
+<div class="field"><label id="phLabel">Project height (cm)</label><input type="number" id="ph" min="0.01" step="any"></div>
+
+<h3 class="section" id="yarnTitle">3. Yarn Information</h3>
+
+<div class="field"><label id="skeinLabel">Skein weight (grams)</label><input type="number" id="skein" min="0.01" step="any"></div>
+<div class="field"><label id="priceLabel">Price per skein</label><input type="number" id="price" min="0" step="any"></div>
+
+<div class="field">
+<label id="currencyLabel">Currency</label>
 <select id="currency">
-<option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="NOK">NOK (kr)</option><option value="IRR">IRR (﷼)</option>
-</select></div>
-<div class="field"><label id="bufferLabel">Extra yarn allowance (%)</label><input type="number" id="buffer" min="0" max="500" value="10" step="any"></div>
+<option value="EUR">EUR (€)</option>
+<option value="USD">USD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="NOK">NOK (kr)</option>
+<option value="IRR">IRR (﷼)</option>
+</select>
+</div>
 
-<button class="main-btn" onclick="calculate()" id="calculateButton">Calculate Yarn</button>
+<div class="field"><label id="bufferLabel">Extra yarn allowance (%)</label><input type="number" id="buffer" min="0" max="500" value="10"></div>
+
+<h3 class="section" id="laborTitle">4. Labor & Other Materials</h3>
+
+<div class="field">
+<label id="extraLabel">Other material costs</label>
+<input type="number" id="extra" min="0" step="any" value="0">
+</div>
+
+<div class="field">
+<label id="hoursLabel">Working hours</label>
+<input type="number" id="hours" min="0" step="any" value="0">
+</div>
+
+<div class="field">
+<label id="rateLabel">Hourly labor rate</label>
+<input type="number" id="rate" min="0" step="any" value="0">
+</div>
+
+<button class="main" onclick="calculate()" id="calculateButton">Calculate Total Cost</button>
 
 <div class="result" id="result">
-<h2 id="resultTitle">Your estimate</h2>
-<div class="result-row"><span id="gramsLabel">Estimated yarn weight</span><strong class="highlight" id="grams">-</strong></div>
-<div class="result-row"><span id="skeinsLabel">Skeins to buy</span><strong class="highlight" id="skeins">-</strong></div>
-<div class="result-row"><span id="costLabel">Estimated material cost</span><strong class="highlight" id="cost">-</strong></div>
-<button class="secondary-btn" onclick="saveResult()" id="saveButton">Save Result</button>
-<button class="secondary-btn" onclick="loadResult()" id="loadButton">Load Saved Result</button>
+<h2 id="resultTitle">Your Cost Estimate</h2>
+
+<div class="result-row">
+<span id="gramsLabel">Estimated yarn weight</span>
+<strong id="grams">-</strong>
+</div>
+
+<div class="result-row">
+<span id="skeinsLabel">Skeins required</span>
+<strong id="skeins">-</strong>
+</div>
+
+<div class="result-row">
+<span id="yarnCostLabel">Yarn cost</span>
+<strong id="yarnCost">-</strong>
+</div>
+
+<div class="result-row">
+<span id="extraCostLabel">Other materials</span>
+<strong id="extraCost">-</strong>
+</div>
+
+<div class="result-row">
+<span id="laborCostLabel">Labor cost</span>
+<strong id="laborCost">-</strong>
+</div>
+
+<div class="result-row">
+<span id="totalLabel">Total production cost</span>
+<strong class="highlight total" id="totalCost">-</strong>
+</div>
+
+<button class="secondary" onclick="saveResult()" id="saveButton">Save Result</button>
+<button class="secondary" onclick="loadResult()" id="loadButton">Load Saved Result</button>
 <div class="message" id="saved"></div>
 </div>
 
-<div class="note" id="disclaimer">This estimate is based on swatch measurements. Actual yarn consumption may vary depending on stitch pattern, needle or hook size, tension and garment construction.</div>
+<div class="note" id="disclaimer">
+Estimates are based on swatch measurements. Actual yarn consumption may vary depending on stitch pattern, tension, needle or hook size and garment construction. Labor cost is calculated from working hours multiplied by hourly rate.
+</div>
+
 </div>
 
 <script>
 let fa=false;
+
 const translations={
 en:{
-subtitle:"Smart Yarn Calculator",swatchTitle:"1. Swatch Measurements",swLabel:"Swatch width (cm)",shLabel:"Swatch height (cm)",weightLabel:"Swatch weight (grams)",projectTitle:"2. Project Measurements",pwLabel:"Project width (cm)",phLabel:"Project height (cm)",yarnTitle:"3. Yarn & Cost",skeinLabel:"Skein weight (grams)",priceLabel:"Price per skein",currencyLabel:"Currency",bufferLabel:"Extra yarn allowance (%)",calculateButton:"Calculate Yarn",resultTitle:"Your estimate",gramsLabel:"Estimated yarn weight",skeinsLabel:"Skeins to buy",costLabel:"Estimated material cost",saveButton:"Save Result",loadButton:"Load Saved Result",disclaimer:"This estimate is based on swatch measurements. Actual yarn consumption may vary depending on stitch pattern, needle or hook size, tension and garment construction.",saved:"Result saved successfully!",loaded:"Saved result loaded.",invalid:"Please enter valid measurements and prices.",noSaved:"No saved result found.",langButton:"فارسی"
+subtitle:"Smart Yarn & Pricing Calculator",
+swatchTitle:"1. Swatch Measurements",
+swLabel:"Swatch width (cm)",
+shLabel:"Swatch height (cm)",
+weightLabel:"Swatch weight (grams)",
+projectTitle:"2. Project Measurements",
+pwLabel:"Project width (cm)",
+phLabel:"Project height (cm)",
+yarnTitle:"3. Yarn Information",
+skeinLabel:"Skein weight (grams)",
+priceLabel:"Price per skein",
+currencyLabel:"Currency",
+bufferLabel:"Extra yarn allowance (%)",
+laborTitle:"4. Labor & Other Materials",
+extraLabel:"Other material costs",
+hoursLabel:"Working hours",
+rateLabel:"Hourly labor rate",
+calculateButton:"Calculate Total Cost",
+resultTitle:"Your Cost Estimate",
+gramsLabel:"Estimated yarn weight",
+skeinsLabel:"Skeins required",
+yarnCostLabel:"Yarn cost",
+extraCostLabel:"Other materials",
+laborCostLabel:"Labor cost",
+totalLabel:"Total production cost",
+saveButton:"Save Result",
+loadButton:"Load Saved Result",
+disclaimer:"Estimates are based on swatch measurements. Actual yarn consumption may vary depending on stitch pattern, tension, needle or hook size and garment construction. Labor cost is calculated from working hours multiplied by hourly rate.",
+saved:"Result saved successfully!",
+loaded:"Saved result loaded.",
+invalid:"Please enter valid measurements and costs.",
+noSaved:"No saved result found.",
+langButton:"فارسی"
 },
 fa:{
-subtitle:"ماشین حساب هوشمند نخ",swatchTitle:"۱. اندازه نمونه بافت",swLabel:"عرض نمونه بافت (سانتی‌متر)",shLabel:"ارتفاع نمونه بافت (سانتی‌متر)",weightLabel:"وزن نمونه بافت (گرم)",projectTitle:"۲. اندازه پروژه",pwLabel:"عرض پروژه (سانتی‌متر)",phLabel:"ارتفاع پروژه (سانتی‌متر)",yarnTitle:"۳. مشخصات نخ و هزینه",skeinLabel:"وزن هر کلاف (گرم)",priceLabel:"قیمت هر کلاف",currencyLabel:"واحد پول",bufferLabel:"درصد نخ اضافه برای احتیاط",calculateButton:"محاسبه مقدار نخ",resultTitle:"نتیجه محاسبه",gramsLabel:"وزن تقریبی نخ موردنیاز",skeinsLabel:"تعداد کلاف موردنیاز",costLabel:"هزینه تقریبی خرید نخ",saveButton:"ذخیره نتیجه",loadButton:"بازیابی نتیجه ذخیره‌شده",disclaimer:"این محاسبه بر اساس اندازه نمونه بافت انجام می‌شود. طرح بافت، ضخامت میل یا قلاب، میزان کشش نخ و نوع لباس می‌توانند مصرف واقعی نخ را تغییر دهند.",saved:"نتیجه با موفقیت ذخیره شد.",loaded:"نتیجه ذخیره‌شده بازیابی شد.",invalid:"لطفاً تمام اندازه‌ها و قیمت‌ها را درست وارد کنید.",noSaved:"نتیجه ذخیره‌شده‌ای پیدا نشد.",langButton:"English"
-}};
+subtitle:"ماشین حساب هوشمند نخ و قیمت‌گذاری",
+swatchTitle:"۱. اندازه نمونه بافت",
+swLabel:"عرض نمونه بافت (سانتی‌متر)",
+shLabel:"ارتفاع نمونه بافت (سانتی‌متر)",
+weightLabel:"وزن نمونه بافت (گرم)",
+projectTitle:"۲. اندازه پروژه",
+pwLabel:"عرض پروژه (سانتی‌متر)",
+phLabel:"ارتفاع پروژه (سانتی‌متر)",
+yarnTitle:"۳. مشخصات نخ",
+skeinLabel:"وزن هر کلاف (گرم)",
+priceLabel:"قیمت هر کلاف",
+currencyLabel:"واحد پول",
+bufferLabel:"درصد نخ اضافه",
+laborTitle:"۴. دستمزد و سایر مواد اولیه",
+extraLabel:"هزینه سایر مواد اولیه",
+hoursLabel:"ساعت کار",
+rateLabel:"دستمزد هر ساعت",
+calculateButton:"محاسبه قیمت تمام‌شده",
+resultTitle:"برآورد هزینه محصول",
+gramsLabel:"وزن تقریبی نخ موردنیاز",
+skeinsLabel:"تعداد کلاف موردنیاز",
+yarnCostLabel:"هزینه نخ",
+extraCostLabel:"هزینه سایر مواد",
+laborCostLabel:"هزینه دستمزد",
+totalLabel:"قیمت تمام‌شده تولید",
+saveButton:"ذخیره نتیجه",
+loadButton:"بازیابی نتیجه ذخیره‌شده",
+disclaimer:"محاسبه نخ بر اساس نمونه بافت انجام می‌شود. مصرف واقعی به طرح، کشش نخ، ضخامت میل یا قلاب و ساختار لباس بستگی دارد. دستمزد از حاصل‌ضرب ساعات کار در نرخ ساعتی محاسبه می‌شود.",
+saved:"نتیجه با موفقیت ذخیره شد.",
+loaded:"نتیجه ذخیره‌شده بازیابی شد.",
+invalid:"لطفاً اندازه‌ها و هزینه‌ها را درست وارد کنید.",
+noSaved:"نتیجه ذخیره‌شده‌ای پیدا نشد.",
+langButton:"English"
+}
+};
+
 function toggleLanguage(){
 fa=!fa;
 const t=fa?translations.fa:translations.en;
-Object.keys(t).forEach(id=>document.getElementById(id).textContent=t[id]);
+Object.keys(t).forEach(id=>{
+document.getElementById(id).textContent=t[id];
+});
 document.getElementById("app").dir=fa?"rtl":"ltr";
 document.documentElement.lang=fa?"fa":"en";
 }
-function calculate(){
-const ids=["sw","sh","weight","pw","ph","skein","price","buffer"];
-const v={};
-ids.forEach(id=>v[id]=Number(document.getElementById(id).value));
-const {sw,sh,weight,pw,ph,skein,price,buffer}=v;
-if(ids.some(id=>document.getElementById(id).value.trim()==="")||
-!Object.values(v).every(Number.isFinite)||sw<=0||sh<=0||weight<=0||pw<=0||ph<=0||skein<=0||price<0||buffer<0||buffer>500){
-alert(fa?translations.fa.invalid:translations.en.invalid);return;
+
+function money(value,currency){
+try{
+return new Intl.NumberFormat(fa?"fa-IR":"en-US",{
+style:"currency",currency:currency
+}).format(value);
+}catch(e){
+return value.toFixed(2)+" "+currency;
 }
-const grams=(weight/(sw*sh))*pw*ph*(1+buffer/100);
-const count=Math.ceil(grams/skein);
-const totalCost=count*price;
+}
+
+function calculate(){
+const ids=["sw","sh","weight","pw","ph","skein","price","buffer","extra","hours","rate"];
+const v={};
+ids.forEach(id=>{
+v[id]=Number(document.getElementById(id).value);
+});
+
+const required=["sw","sh","weight","pw","ph","skein","price","buffer","extra","hours","rate"];
+
+if(required.some(id=>document.getElementById(id).value.trim()==="")||
+!Object.values(v).every(Number.isFinite)||
+v.sw<=0||v.sh<=0||v.weight<=0||
+v.pw<=0||v.ph<=0||v.skein<=0||
+v.price<0||v.buffer<0||v.buffer>500||
+v.extra<0||v.hours<0||v.rate<0){
+alert(fa?translations.fa.invalid:translations.en.invalid);
+return;
+}
+
+const grams=(v.weight/(v.sw*v.sh))*v.pw*v.ph*(1+v.buffer/100);
+const count=Math.ceil(grams/v.skein);
+const yarnCost=count*v.price;
+const laborCost=v.hours*v.rate;
+const total=yarnCost+v.extra+laborCost;
 const currency=document.getElementById("currency").value;
-let money;
-try{money=new Intl.NumberFormat(fa?"fa-IR":"en-US",{style:"currency",currency}).format(totalCost);}
-catch(e){money=totalCost.toFixed(2)+" "+currency;}
+
 document.getElementById("grams").textContent=grams.toFixed(1)+" g";
 document.getElementById("skeins").textContent=count;
-document.getElementById("cost").textContent=money;
+document.getElementById("yarnCost").textContent=money(yarnCost,currency);
+document.getElementById("extraCost").textContent=money(v.extra,currency);
+document.getElementById("laborCost").textContent=money(laborCost,currency);
+document.getElementById("totalCost").textContent=money(total,currency);
+
 document.getElementById("result").style.display="block";
 document.getElementById("saved").textContent="";
-window.lastResult={inputs:{...v,currency},grams,count,totalCost};
+
+window.lastResult={
+inputs:{...v,currency},
+grams,count,yarnCost,laborCost,total
+};
 }
+
 function saveResult(){
 if(!window.lastResult)return;
 try{
-localStorage.setItem("yarnCalcResult",JSON.stringify(window.lastResult));
-document.getElementById("saved").textContent=fa?translations.fa.saved:translations.en.saved;
-}catch(e){alert("Storage is unavailable in this browser.");}
+localStorage.setItem("yarnCalcResult2",JSON.stringify(window.lastResult));
+document.getElementById("saved").textContent=
+fa?translations.fa.saved:translations.en.saved;
+}catch(e){
+alert("Storage unavailable.");
 }
+}
+
 function loadResult(){
 try{
-const saved=localStorage.getItem("yarnCalcResult");
-if(!saved){alert(fa?translations.fa.noSaved:translations.en.noSaved);return;}
+const saved=localStorage.getItem("yarnCalcResult2");
+if(!saved){
+alert(fa?translations.fa.noSaved:translations.en.noSaved);
+return;
+}
 const data=JSON.parse(saved);
-Object.entries(data.inputs).forEach(([id,value])=>document.getElementById(id).value=value);
+Object.entries(data.inputs).forEach(([id,value])=>{
+document.getElementById(id).value=value;
+});
 calculate();
-document.getElementById("saved").textContent=fa?translations.fa.loaded:translations.en.loaded;
-}catch(e){alert("Could not load saved result.");}
+document.getElementById("saved").textContent=
+fa?translations.fa.loaded:translations.en.loaded;
+}catch(e){
+alert("Could not load saved result.");
+}
 }
 </script>
 </body>
